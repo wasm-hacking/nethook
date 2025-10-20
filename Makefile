@@ -1,16 +1,19 @@
-.PHONY: build test example clean help
+.PHONY: build test test-httputil example clean help fmt lint deps tidy
 
 # Default target
 help:
 	@echo "nethook - Transparent net/http for WASI"
 	@echo ""
 	@echo "Targets:"
-	@echo "  build     - Build example WASM binary"
-	@echo "  test      - Run tests"
-	@echo "  example   - Build and run example"
-	@echo "  clean     - Clean build artifacts"
-	@echo "  fmt       - Format code"
-	@echo "  lint      - Run linters"
+	@echo "  build          - Build example WASM binary"
+	@echo "  test           - Run all tests"
+	@echo "  test-httputil  - Run httputil tests"
+	@echo "  example        - Build and run example"
+	@echo "  clean          - Clean build artifacts"
+	@echo "  fmt            - Format code"
+	@echo "  lint           - Run linters"
+	@echo "  deps           - Download dependencies"
+	@echo "  tidy           - Tidy dependencies"
 
 # Build example WASM binary
 build:
@@ -20,12 +23,17 @@ build:
 # Run example with WasmEdge
 example: build
 	@echo "Running example with WasmEdge..."
-	wasmedge --allow-network example/example.wasm
+	wasmedge  example/example.wasm
 
 # Run tests
 test:
 	@echo "Running tests..."
 	go test -v ./...
+
+# Test httputil package specifically
+test-httputil:
+	@echo "Testing httputil package..."
+	go test -v ./httputil/...
 
 # Format code
 fmt:
