@@ -13,6 +13,7 @@ By simply importing `nethook`, your Go code automatically gets:
 - ✅ **DNS resolution**: Uses `1.1.1.1:53` instead of IPv6 localhost `[::1]:53`
 - ✅ **TLS support**: Embedded CA certificates (no need for `/etc/ssl/`)
 - ✅ **WASI sockets**: Uses `wasip1.DialContext` from stealthrocket/net
+- ✅ **httputil package**: TinyGo-compatible implementation of `net/http/httputil`
 
 ## 📦 Installation
 
@@ -21,6 +22,8 @@ go get github.com/wasm-hacking/nethook
 ```
 
 ## 🚀 Usage
+
+### Basic Usage
 
 Just add a blank import to your main package:
 
@@ -43,6 +46,28 @@ func main() {
     defer resp.Body.Close()
     
     fmt.Println("Status:", resp.Status)
+}
+```
+
+### Using httputil (TinyGo Compatible)
+
+For TinyGo builds, use our compatible httputil implementation:
+
+```go
+package main
+
+import (
+    "fmt"
+    "net/http"
+    
+    _ "github.com/wasm-hacking/nethook"
+    "github.com/wasm-hacking/nethook/httputil" // TinyGo-compatible httputil
+)
+
+func main() {
+    req, _ := http.NewRequest("GET", "https://example.com", nil)
+    dump, _ := httputil.DumpRequestOut(req, false)
+    fmt.Println(string(dump))
 }
 ```
 
